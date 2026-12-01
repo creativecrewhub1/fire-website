@@ -74,7 +74,7 @@ export default function Services() {
           </motion.div>
 
           {/* Filter Pills */}
-          <div className="mt-8 flex flex-wrap gap-2">
+          <div className="relative z-0 mt-8 flex flex-wrap gap-2">
             {CATEGORIES.map((cat) => {
               const isSelected = activeCategory === cat;
               return (
@@ -82,7 +82,7 @@ export default function Services() {
                   key={cat}
                   type="button"
                   onClick={() => handleCategoryChange(cat)}
-                  className={`relative rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+                  className={`relative rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
                     isSelected
                       ? 'text-white'
                       : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 hover:text-slate-900'
@@ -92,10 +92,10 @@ export default function Services() {
                     <motion.span
                       layoutId="service-filter"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-orange-500 to-red-600 shadow-md shadow-orange-500/25"
+                      className="absolute inset-0 z-0 rounded-full bg-gradient-to-r from-orange-500 to-red-600 shadow-md shadow-orange-500/30"
                     />
                   )}
-                  {cat}
+                  <span className="relative z-10">{cat}</span>
                 </button>
               );
             })}
