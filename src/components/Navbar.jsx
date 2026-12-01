@@ -34,14 +34,14 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-1 rounded-full border border-slate-200 bg-slate-100/80 p-1 md:flex">
+        <nav className="relative z-0 hidden items-center gap-1 rounded-full border border-slate-200 bg-slate-100/90 p-1 md:flex">
           {NAV_LINKS.map((link) => {
             const isActive = location.pathname === link.path;
             return (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+                className={`relative rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
                   isActive ? 'text-white' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -49,10 +49,10 @@ export default function Navbar() {
                   <motion.span
                     layoutId="nav-pill"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-orange-500 to-red-600 shadow-md shadow-orange-500/25"
+                    className="absolute inset-0 z-0 rounded-full bg-gradient-to-r from-orange-500 to-red-600 shadow-md shadow-orange-500/30"
                   />
                 )}
-                {link.label}
+                <span className="relative z-10">{link.label}</span>
               </Link>
             );
           })}
