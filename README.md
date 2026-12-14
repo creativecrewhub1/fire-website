@@ -1,103 +1,134 @@
-# Fire Safety & Security Website Template
+# FireGuard Pro
 
-A ready-to-launch marketing site for a fire protection, CCTV and access control
-business. React 19 + Vite + Tailwind CSS 4, four pages (Home, Services, About,
-Contact), a WhatsApp enquiry form, page transitions and reduced-motion support.
+A complete, ready-to-launch website for fire protection, CCTV and access
+control businesses. Four pages, a WhatsApp enquiry flow, and every business
+detail editable in a single file.
 
-## Quick start
+**Version 1.0.0** · React 19 · Vite · Tailwind CSS 4
+
+> This repository is the product source. The distributable buyers receive is
+> built from it with `npm run package`.
+
+---
+
+## Get running
 
 ```bash
 npm install
-npm run dev      # local dev server
-npm run build    # production build into dist/
-npm run preview  # preview the production build
-npm run lint     # oxlint
-npm run smoke    # server-renders every page and asserts it isn't broken
+npm run dev
 ```
 
-## 1. Rebrand it — one file
+Then open <http://localhost:5173>.
 
-Everything about your business lives in
-[`src/data/businessData.js`](src/data/businessData.js). Edit `BUSINESS_INFO` and
-the whole site updates — navbar, footer, page titles, every call-to-action:
+To make it yours, open [`src/data/businessData.js`](src/data/businessData.js)
+and edit the block at the top. That one file drives the navbar, footer, every
+page and the browser tab.
 
-| Field | What it is |
+---
+
+## Documentation
+
+| Guide | Covers |
 |---|---|
-| `name` | Your business name (navbar, footer, browser tab) |
-| `tagline` | Short descriptive line |
-| `owner` | Named on the About and Contact pages |
-| `city` | Used throughout the copy ("Your City's Trusted Fire & Security Partner") |
-| `phones` | Array — add one or several; each becomes a click-to-call link |
-| `whatsapp` | Number shown next to the WhatsApp button |
-| `whatsappLink` | Prefilled WhatsApp link. Use `https://wa.me/<digits only>?text=<url-encoded message>` |
-| `email` | Click-to-email link |
-| `address` | `line1`/`line2`/`line3` for the stacked footer address, `full` for the one-line version |
+| [INSTALLATION.md](documentation/INSTALLATION.md) | Requirements, setup, every command, troubleshooting |
+| [CUSTOMIZATION.md](documentation/CUSTOMIZATION.md) | Business details, services, photos, colours, fonts |
+| [DEPLOYMENT.md](documentation/DEPLOYMENT.md) | Going live on seven hosts, plus a launch checklist |
 
-## 2. Add your photos
+Also at the root: [LICENSE.txt](LICENSE.txt) (licence terms),
+[CHANGELOG.md](CHANGELOG.md) (version history) and
+[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) (open-source components).
 
-Drop two images per service into `public/images/services/`. The filenames are
-listed in [`public/images/README.md`](public/images/README.md).
+## Repository layout
 
-Images you don't supply are hidden automatically — no broken-image icons and no
-empty gaps — so you can launch with none and add them later.
-
-## 3. Edit the services
-
-The `SERVICES` array in the same data file. Each entry controls one card on the
-Home page and one panel on the Services page:
-
-- `title`, `shortTitle`, `category` — headings and the filter pills
-- `summary`, `details` — the two blocks of body copy
-- `idealFor` — who the service suits
-- `compliance` — the standards badge. The defaults cite Indian standards
-  (IS / NBC / ISI); change these to whatever applies where you operate
-- `features` — the bulleted list
-- `icon` — a Lucide icon name; available names are mapped in
-  [`src/components/ServiceIcon.jsx`](src/components/ServiceIcon.jsx)
-
-Add or remove services freely — every page derives its content from this array.
-Each `id` must be unique, and image filenames follow it (`<id>-1.jpg`).
-
-## 4. Set your domain
-
-Three files carry a `https://www.example.com` placeholder. Replace it with your
-own domain or search engines and link previews will point at the wrong site:
-
-- [`index.html`](index.html) — `canonical`, `og:url`, `og:image`, `twitter:image`
-- [`public/robots.txt`](public/robots.txt) — the `Sitemap:` line
-- [`public/sitemap.xml`](public/sitemap.xml) — all four `<loc>` entries
-
-While you're in `index.html`, set `og:title`, `og:description` and
-`og:site_name` to your own business name. These are plain HTML, so they can't
-read `businessData.js`.
-
-**Add `public/og-image.jpg`** at 1200x630. This is the picture that appears when
-someone shares your site on WhatsApp, Facebook or LinkedIn. Without it the
-preview still shows your title and description, but no image — on WhatsApp,
-where most enquiries start, that is a noticeably weaker link.
-
-## 5. Deploy
-
-Configured for Cloudflare Workers static assets via
-[`wrangler.jsonc`](wrangler.jsonc). Change `"name": "fire-website"` to your own
-worker name, then:
-
-```bash
-npm run build
-npx wrangler deploy
+```
+src/
+  data/businessData.js     Every business detail and service — start here
+  pages/                   Home, Services, About, Contact
+  components/              Navbar, Footer, PageTransition, ServiceIcon
+  motionFeatures.js        Animation features, loaded on demand
+public/
+  images/services/         Drop your photos here
+  robots.txt, sitemap.xml  Set your domain before going live
+scripts/
+  smoke-render.jsx         The self-check assertions
+  smoke.mjs                Runs them through Vite's SSR loader
+  package.mjs              Builds the distributable ZIP
+documentation/             Buyer-facing guides
 ```
 
-The build output in `dist/` is plain static files, so any static host
-(Netlify, Vercel, GitHub Pages, S3, nginx) works just as well. Routing uses
-`not_found_handling: single-page-application` — on other hosts, configure the
-equivalent SPA fallback to `index.html`.
+## Pages
 
-## Notes
+| Page | What it does |
+|---|---|
+| **Home** | Hero, trust statistics, service cards, closing call-to-action |
+| **Services** | Filterable by category, with an image showcase per service |
+| **About** | Mission and values, four-step process, location banner |
+| **Contact** | Validated enquiry form that opens WhatsApp with the message ready to send |
 
-- The contact form has no backend. Submitting it opens WhatsApp with the
-  enquiry prefilled. To collect submissions by email instead, point the form at
-  a service like Formspree or Web3Forms in
-  [`src/pages/Contact.jsx`](src/pages/Contact.jsx).
-- The brand colour is the orange→red gradient used throughout the Tailwind
-  classes. Search for `orange-500` and `red-600` to change it.
-- The favicon is a generic flame at [`public/favicon.svg`](public/favicon.svg).
+A 404 page handles any unrecognised address.
+
+## Built in
+
+- **One-file rebranding** — business name, owner, phones, WhatsApp, email,
+  address and city all live in `businessData.js`
+- **Six services preconfigured** — fire alarm, sprinkler and hydrant,
+  extinguishers, CCTV, annual maintenance, biometric access. Add or remove
+  freely; every page follows
+- **No backend required** — the contact form opens WhatsApp, so there is no
+  server, database or monthly cost
+- **Launch without photos** — any image you haven't supplied is hidden rather
+  than showing a broken icon
+- **Accessible** — skip link, keyboard focus outlines, screen-reader
+  announcements, full reduced-motion support
+- **Fast** — 108 kB gzipped initial load, with the animation library and inner
+  pages loaded on demand
+- **Search-ready** — Open Graph and Twitter previews, canonical URL,
+  `robots.txt` and `sitemap.xml` included
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm install` | Install dependencies — run this first |
+| `npm run dev` | Development server with live reload |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Check code style |
+| `npm run smoke` | Render every page and assert nothing is broken |
+| `npm run package` | Build the distributable ZIP |
+
+`npm run smoke` renders all four pages and fails if a page throws, if business
+details aren't reaching the output, if a service is missing its icon or image
+paths, or if a menu link points at a route that doesn't exist. Run it after
+editing `businessData.js`.
+
+## Requirements
+
+Node.js 20.19 or newer. Nothing else — no database, no PHP, no server runtime.
+
+---
+
+## Before you go live
+
+Two things are easy to miss, both covered in
+[DEPLOYMENT.md](documentation/DEPLOYMENT.md):
+
+1. **Replace the `example.com` placeholder** in `index.html`, `robots.txt` and
+   `sitemap.xml` with your real domain.
+2. **Configure the SPA fallback** on your host, or direct links to `/services`
+   will 404.
+
+## A note on compliance text
+
+The service descriptions cite Indian fire-safety standards (IS, NBC, ISI) as a
+realistic worked example. **If you operate elsewhere, replace them** with the
+standards that apply in your market. These are sample marketing words, not
+regulatory guidance — see
+[CUSTOMIZATION.md](documentation/CUSTOMIZATION.md) and clause 6 of
+[LICENSE.txt](LICENSE.txt).
+
+## Licence
+
+One production website per licence. You may modify the code freely and deploy
+the finished site commercially without attribution. You may not resell or
+redistribute the template itself. Full terms in [LICENSE.txt](LICENSE.txt).

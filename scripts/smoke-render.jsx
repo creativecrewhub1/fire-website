@@ -7,6 +7,7 @@
  * Run with: npm run smoke
  */
 import assert from 'node:assert';
+import fs from 'node:fs';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { AnimatePresence, LazyMotion, MotionConfig } from 'framer-motion';
@@ -59,4 +60,31 @@ for (const service of SERVICES) {
 }
 
 console.log(`  ${SERVICES.length} services, icons and image paths OK`);
+// Navigation integrity: every menu link must resolve to a declared route, and
+// every route must have a document title. A menu entry pointing at a path with
+// no route would silently fall through to the 404 page.
+const appSrc = fs.readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8');
+const navSrc = fs.readFileSync(new URL('../src/components/Navbar.jsx', import.meta.url), 'utf8');
+const titleSrc = fs.readFileSync(new URL('../src/components/PageTransition.jsx', import.meta.url), 'utf8');
+
+const routes = [...appSrc.matchAll(/<Route\s+path="([^"]+)"/g)].map((m) => m[1]);
+const navPaths = [...navSrc.matchAll(/\{\s*path:\s*'([^']+)'/g)].map((m) => m[1]);
+const titled = [...titleSrc.matchAll(/'([^']+)':\s*'[^']+'/g)].map((m) => m[1]);
+
+assert(routes.includes('*'), 'App.jsx has no catch-all route: unknown URLs would render nothing');
+for (const path of navPaths) {
+  assert(routes.includes(path), `navbar links to "${path}" but App.jsx declares no such route`);
+  assert(titled.includes(path), `"${path}" has no entry in the PageTransition title map`);
+}
+console.log(`  ${navPaths.length} menu links -> ${routes.length} routes, all resolved`);
+
+// Responsive: the viewport meta tag is what makes every breakpoint work.
+const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+assert(/name="viewport"[^>]*width=device-width/.test(html), 'index.html is missing the viewport meta tag');
+for (const [name, Page] of Object.entries({ Home, Services, About, Contact })) {
+  const markup = render(<Page />);
+  assert(/\b(sm|md|lg):/.test(markup), `${name}: no responsive breakpoint classes in output`);
+}
+console.log('  viewport meta + responsive classes present on every page');
+
 console.log('smoke: PASS');

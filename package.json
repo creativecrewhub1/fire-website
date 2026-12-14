@@ -1,7 +1,7 @@
 {
-  "name": "fire-safety-website-template",
+  "name": "fireguard-pro",
   "version": "1.0.0",
-  "description": "A four-page marketing website template for fire protection, CCTV and access control businesses.",
+  "description": "FireGuard Pro — a marketing website template for fire protection, CCTV and access control businesses.",
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
@@ -10,7 +10,8 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "package": "node scripts/package.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
