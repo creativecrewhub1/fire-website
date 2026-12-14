@@ -1,0 +1,154 @@
+FIREGUARD PRO — COMMERCIAL LICENCE AGREEMENT
+Version 1.0.0
+
+================================================================================
+  BEFORE YOU SELL: this document contains placeholders in [SQUARE BRACKETS]
+  that you must complete, and it has not been reviewed by a lawyer. It is a
+  starting point drafted on common software-template licensing practice, not
+  legal advice. Have a qualified solicitor review it before you rely on it,
+  particularly the liability and governing-law sections, which vary
+  significantly between jurisdictions. Delete this notice once settled.
+================================================================================
+
+1. PARTIES AND ACCEPTANCE
+
+This Agreement is between [YOUR LEGAL NAME OR COMPANY], of [YOUR ADDRESS]
+("the Licensor") and the individual or entity that purchased this product
+("the Licensee").
+
+By downloading, installing or using FireGuard Pro ("the Software"), the
+Licensee accepts this Agreement. If the Licensee does not accept it, they must
+not use the Software and may request a refund under clause 8.
+
+2. WHAT IS LICENSED
+
+The Software comprises the source code, templates, stylesheets, configuration
+files and documentation supplied in this package. The Licensor retains
+ownership of and all intellectual property rights in the Software. This is a
+licence to use the Software, not a sale of it.
+
+3. GRANT OF LICENCE
+
+Subject to payment in full, the Licensor grants the Licensee a perpetual,
+worldwide, non-exclusive, non-transferable licence to:
+
+  (a) use the Software to build and operate ONE (1) website on ONE (1)
+      production domain, together with any number of development, staging and
+      testing environments supporting that website;
+
+  (b) modify, adapt and extend the source code to suit the Licensee's
+      requirements; and
+
+  (c) where the Licensee is building the site on behalf of a client, transfer
+      the finished website and this licence to that one client, provided the
+      client is notified of and agrees to these terms. The Licensee must not
+      retain a licence for themselves after such a transfer.
+
+A separate licence must be purchased for each additional production domain.
+
+4. RESTRICTIONS
+
+The Licensee must NOT:
+
+  (a) resell, redistribute, sublicense, lease, lend or give away the Software
+      in its original or modified form as a template, theme, starter kit,
+      boilerplate or any other developer-facing product;
+
+  (b) make the Software available for download, whether free or paid, or
+      include it in any product that competes with it;
+
+  (c) use the Software to create multiple websites for multiple end clients
+      under a single licence;
+
+  (d) remove, obscure or alter any copyright, licence or attribution notice
+      contained in the Software, including this file and
+      THIRD-PARTY-NOTICES.txt; or
+
+  (e) claim authorship of the Software itself. The Licensee owns the content,
+      branding and modifications they add; the Licensor retains rights in the
+      underlying Software.
+
+The finished website produced using the Software is NOT restricted by (a) or
+(b). The Licensee may deploy it publicly and commercially without attribution.
+
+5. THIRD-PARTY COMPONENTS
+
+The Software depends on open-source packages licensed separately by their
+respective authors. These are listed in THIRD-PARTY-NOTICES.txt and remain
+governed by their own licences, which this Agreement does not alter.
+
+The Software contains no stock photography. Any images the Licensee adds are
+the Licensee's responsibility, including obtaining the rights to use them.
+
+6. NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+
+The Licensor does not warrant that the Software will be uninterrupted or
+error-free, or that it will meet the Licensee's requirements.
+
+IMPORTANT: The Software is a website template. It contains descriptive text
+referring to fire-safety standards and certifications. That text is sample
+marketing copy, not regulatory guidance, and the Licensor makes no
+representation that it is accurate or current in any jurisdiction. THE
+LICENSEE IS SOLELY RESPONSIBLE FOR VERIFYING ANY CLAIM OF COMPLIANCE,
+CERTIFICATION OR STANDARD PUBLISHED ON THEIR WEBSITE.
+
+7. LIMITATION OF LIABILITY
+
+To the maximum extent permitted by law, the Licensor's total liability arising
+out of or in connection with this Agreement shall not exceed the amount paid
+by the Licensee for the Software.
+
+The Licensor shall not be liable for any indirect, incidental, special or
+consequential damages, or for any loss of profit, revenue, data, business or
+goodwill, however caused.
+
+Nothing in this Agreement excludes or limits liability for death or personal
+injury caused by negligence, for fraud, or for any other liability that cannot
+lawfully be excluded.
+
+8. REFUNDS
+
+[STATE YOUR REFUND POLICY — for example: "Refunds are available within 14 days
+of purchase where the Software has not performed substantially as described.
+Because the Software is delivered as source code, refunds are not available
+for change of mind after download."]
+
+If sold through a marketplace, that marketplace's refund policy may apply in
+addition to or instead of this clause.
+
+9. SUPPORT AND UPDATES
+
+[STATE WHAT YOU PROVIDE — for example: "Installation support is provided by
+email at [YOUR SUPPORT EMAIL] for 6 months from purchase. Support covers
+defects in the Software. It does not cover customisation, hosting, third-party
+services, or training."]
+
+[STATE YOUR UPDATE POLICY — for example: "Updates within the 1.x version line
+are provided free of charge."]
+
+10. TERMINATION
+
+This licence terminates automatically if the Licensee materially breaches any
+term and fails to remedy that breach within 30 days of written notice. On
+termination the Licensee must cease using the Software and destroy all copies.
+Websites already deployed under a valid licence before termination may
+continue to operate.
+
+11. GOVERNING LAW
+
+This Agreement is governed by the laws of [YOUR JURISDICTION], and the courts
+of [YOUR JURISDICTION] shall have exclusive jurisdiction over any dispute.
+
+12. ENTIRE AGREEMENT
+
+This Agreement constitutes the entire agreement between the parties regarding
+the Software and supersedes all prior discussions. If any provision is found
+unenforceable, the remainder stays in force.
+
+--------------------------------------------------------------------------------
+Copyright (c) [YEAR] [YOUR LEGAL NAME OR COMPANY]. All rights reserved.
+--------------------------------------------------------------------------------

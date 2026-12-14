@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Flame, Phone, Menu, X } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/businessData';
 
@@ -25,28 +25,29 @@ export default function Navbar() {
           </div>
           <div>
             <span className="font-display block text-lg font-bold tracking-tight text-slate-900">
-              Avyan Fire Solutions
+              {BUSINESS_INFO.name}
             </span>
             <span className="block text-[11px] font-semibold tracking-wider text-orange-600 uppercase">
-              Bengaluru
+              {BUSINESS_INFO.city}
             </span>
           </div>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="relative z-0 hidden items-center gap-1 rounded-full border border-slate-200 bg-slate-100/90 p-1 md:flex">
+        <nav aria-label="Main" className="relative z-0 hidden items-center gap-1 rounded-full border border-slate-200 bg-slate-100/90 p-1 md:flex">
           {NAV_LINKS.map((link) => {
             const isActive = location.pathname === link.path;
             return (
               <Link
                 key={link.path}
                 to={link.path}
+                aria-current={isActive ? 'page' : undefined}
                 className={`relative rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
                   isActive ? 'text-white' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {isActive && (
-                  <motion.span
+                  <m.span
                     layoutId="nav-pill"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     className="absolute inset-0 z-0 rounded-full bg-gradient-to-r from-orange-500 to-red-600 shadow-md shadow-orange-500/30"
@@ -74,23 +75,26 @@ export default function Navbar() {
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-slate-100 p-2 text-slate-700 md:hidden"
-          aria-label="Toggle navigation menu"
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-nav"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
         </button>
       </div>
 
       {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
+            id="mobile-nav"
             className="overflow-hidden border-t border-slate-200 bg-white/95 md:hidden"
           >
-            <div className="space-y-1 px-4 py-4">
+            <nav aria-label="Mobile" className="space-y-1 px-4 py-4">
               {NAV_LINKS.map((link) => {
                 const isActive = location.pathname === link.path;
                 return (
@@ -98,6 +102,7 @@ export default function Navbar() {
                     key={link.path}
                     to={link.path}
                     onClick={() => setMobileOpen(false)}
+                    aria-current={isActive ? 'page' : undefined}
                     className={`block rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
                       isActive
                         ? 'bg-gradient-to-r from-orange-500 to-red-600 text-white'
@@ -115,8 +120,8 @@ export default function Navbar() {
                 <Phone className="h-4 w-4 text-orange-400" />
                 <span>Call {BUSINESS_INFO.phones[0]}</span>
               </a>
-            </div>
-          </motion.div>
+            </nav>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

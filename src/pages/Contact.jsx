@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   Phone,
   Mail,
@@ -43,7 +43,7 @@ export default function Contact() {
     <PageTransition>
       <section className="bg-grid-pattern border-b border-slate-200 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
@@ -58,14 +58,14 @@ export default function Contact() {
             <p className="mt-4 text-base text-slate-600 sm:text-lg">
               Reach out directly to <strong className="text-slate-900">{BUSINESS_INFO.owner}</strong> for fire safety installations, CCTV, biometric systems, or annual maintenance contracts.
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       <section className="py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           {/* Contact Info Cards */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
@@ -146,10 +146,10 @@ export default function Contact() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Inquiry Form */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
@@ -158,12 +158,14 @@ export default function Contact() {
             <div className="rounded-3xl border border-white/10 bg-slate-900/70 p-7 sm:p-9">
               <AnimatePresence mode="wait" initial={false}>
               {submitted ? (
-                <motion.div
+                <m.div
                   key="confirmation"
                   onAnimationComplete={() => confirmationRef.current?.focus({ preventScroll: true })}
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
+                  role="status"
+                  aria-live="polite"
                   className="py-12 text-center"
                 >
                   <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
@@ -192,9 +194,9 @@ export default function Contact() {
                   >
                     Send Another Inquiry
                   </button>
-                </motion.div>
+                </m.div>
               ) : (
-                <motion.form key="inquiry" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onSubmit={handleSubmit} className="space-y-5">
+                <m.form key="inquiry" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onSubmit={handleSubmit} className="space-y-5">
                   <h2 className="font-display text-2xl font-bold text-white">
                     Send an Inquiry
                   </h2>
@@ -281,11 +283,11 @@ export default function Contact() {
                     Prepare WhatsApp Inquiry
                   </button>
                   <p className="text-xs leading-relaxed text-slate-400">Review your inquiry, then send it through WhatsApp. You can also call or email us directly.</p>
-                </motion.form>
+                </m.form>
               )}
               </AnimatePresence>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
     </PageTransition>
