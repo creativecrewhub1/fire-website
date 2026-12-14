@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { Flame, Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { BUSINESS_INFO, SERVICES } from '../data/businessData';
 
+const YEAR = new Date().getFullYear();
+
 export default function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-slate-100/90 text-slate-600">
@@ -21,7 +23,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-sm leading-relaxed text-slate-600">
-              Trusted fire protection, CCTV surveillance, biometric access control, and annual maintenance specialists serving Bengaluru.
+              Trusted fire protection, CCTV surveillance, biometric access control, and annual maintenance specialists serving {BUSINESS_INFO.city}.
             </p>
           </div>
 
@@ -87,7 +89,7 @@ export default function Footer() {
                     <a
                       key={phone}
                       href={`tel:${phone.replace(/\s+/g, '')}`}
-                      className="transition-colors hover:text-white"
+                      className="transition-colors hover:text-orange-600"
                     >
                       {phone}
                     </a>
@@ -109,7 +111,7 @@ export default function Footer() {
                 <Mail className="h-4 w-4 shrink-0 text-orange-400" />
                 <a
                   href={`mailto:${BUSINESS_INFO.email}`}
-                  className="transition-colors hover:text-white"
+                  className="transition-colors hover:text-orange-600"
                 >
                   {BUSINESS_INFO.email}
                 </a>
@@ -118,9 +120,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} {BUSINESS_INFO.name}. All rights reserved.</p>
-          <p>K.R. Puram, Bengaluru - 560 049</p>
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row">
+          <p>© {YEAR} {BUSINESS_INFO.name}. All rights reserved.</p>
+          <p>{BUSINESS_INFO.address.line3}</p>
         </div>
       </div>
     </footer>

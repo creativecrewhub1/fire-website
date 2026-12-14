@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, ArrowRight, Phone } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import ServiceIcon from '../components/ServiceIcon';
@@ -56,7 +56,7 @@ export default function Services() {
       {/* Header + Filter */}
       <section className="bg-grid-pattern relative border-b border-slate-200 py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
@@ -71,7 +71,7 @@ export default function Services() {
             <p className="mt-4 text-base text-slate-600 sm:text-lg">
               Scroll through our services on the left to inspect each system&apos;s live showcase on the right.
             </p>
-          </motion.div>
+          </m.div>
 
           {/* Filter Pills */}
           <div className="relative z-0 mt-8 flex flex-wrap gap-2">
@@ -89,7 +89,7 @@ export default function Services() {
                   }`}
                 >
                   {isSelected && (
-                    <motion.span
+                    <m.span
                       layoutId="service-filter"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                       className="absolute inset-0 z-0 rounded-full bg-gradient-to-r from-orange-500 to-red-600 shadow-md shadow-orange-500/30"
@@ -112,7 +112,7 @@ export default function Services() {
               {filtered.map((service, idx) => {
                 const isActive = idx === safeIndex;
                 return (
-                  <motion.div
+                  <m.div
                     key={service.id}
                     ref={(el) => {
                       cardRefs.current[idx] = el;
@@ -212,7 +212,7 @@ export default function Services() {
                         </li>
                       ))}
                     </ul>
-                  </motion.div>
+                  </m.div>
                 );
               })}
             </div>
@@ -224,7 +224,7 @@ export default function Services() {
 
                 <AnimatePresence mode="wait">
                   {activeService && (
-                    <motion.div
+                    <m.div
                       key={activeService.id}
                       initial={{ opacity: 0, y: 14, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -299,7 +299,7 @@ export default function Services() {
                           ))}
                         </div>
                       </div>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>

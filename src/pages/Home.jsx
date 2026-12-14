@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   ShieldCheck,
   ArrowRight,
@@ -18,7 +18,7 @@ const STATS = [
   { label: 'Core Services', value: '6+', icon: ShieldCheck },
   { label: 'Response Support', value: '24/7', icon: Clock },
   { label: 'ISI & NBC Compliant', value: '100%', icon: Award },
-  { label: 'Bengaluru Coverage', value: 'All Zones', icon: Building2 },
+  { label: `${BUSINESS_INFO.city} Coverage`, value: 'All Zones', icon: Building2 },
 ];
 
 export default function Home() {
@@ -30,7 +30,7 @@ export default function Home() {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -38,7 +38,7 @@ export default function Home() {
             >
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-orange-700 uppercase">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-orange-500" />
-                Bengaluru&apos;s Trusted Fire &amp; Security Partner
+                {BUSINESS_INFO.city}&apos;s Trusted Fire &amp; Security Partner
               </div>
 
               <h1 className="font-display text-4xl leading-[1.1] font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
@@ -80,10 +80,10 @@ export default function Home() {
                   WhatsApp
                 </a>
               </div>
-            </motion.div>
+            </m.div>
 
             {/* Right Interactive Card */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
@@ -132,7 +132,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -143,7 +143,7 @@ export default function Home() {
           {STATS.map((stat, idx) => {
             const Icon = stat.icon;
             return (
-              <motion.div
+              <m.div
                 key={stat.label}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -158,7 +158,7 @@ export default function Home() {
                   <p className="font-display text-2xl font-bold text-slate-900">{stat.value}</p>
                   <p className="text-xs text-slate-600">{stat.label}</p>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
         </div>
@@ -186,7 +186,7 @@ export default function Home() {
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((service, idx) => (
-              <motion.div
+              <m.div
                 key={service.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -228,7 +228,7 @@ export default function Home() {
                 >
                   Learn more <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
+import { BUSINESS_INFO } from '../data/businessData';
 
 export default function PageTransition({ children }) {
   const mainRef = useRef(null);
@@ -12,11 +13,11 @@ export default function PageTransition({ children }) {
     window.scrollTo({ top: 0, behavior: 'instant' });
     mainRef.current?.focus({ preventScroll: true });
     const titles = { '/': 'Home', '/services': 'Services', '/about': 'About', '/contact': 'Contact' };
-    document.title = `${titles[pathname] || 'Page not found'} | Avyan Fire Solutions`;
+    document.title = `${titles[pathname] || 'Page not found'} | ${BUSINESS_INFO.name}`;
   }, [pathname]);
 
   return (
-    <motion.main
+    <m.main
       ref={mainRef}
       id="main-content"
       tabIndex={-1}
@@ -27,6 +28,6 @@ export default function PageTransition({ children }) {
       className="min-h-[calc(100vh-4rem)] outline-none"
     >
       {children}
-    </motion.main>
+    </m.main>
   );
 }
