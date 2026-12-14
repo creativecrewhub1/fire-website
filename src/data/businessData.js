@@ -1,16 +1,17 @@
 export const BUSINESS_INFO = {
-  name: 'Avyan Fire Solutions',
+  name: 'Your Business Name',
   tagline: 'Complete Fire Safety, Surveillance & Access Control',
-  owner: 'N. Anand Rao',
-  phones: ['+91 9164241890', '+91 9845440299'],
-  whatsapp: '+91 9164241890',
-  whatsappLink: 'https://wa.me/919164241890?text=Hello%20Avyan%20Fire%20Solutions%2C%20I%20would%20like%20to%20inquire%20about%20your%20services.',
-  email: 'avyansolutions06@gmail.com',
+  owner: 'Owner Name',
+  city: 'Your City',
+  phones: ['+1 555 000 0000'],
+  whatsapp: '+1 555 000 0000',
+  whatsappLink: 'https://wa.me/15550000000?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20your%20services.',
+  email: 'hello@example.com',
   address: {
-    line1: 'No. 16, K.No. 278/2, 4th Cross,',
-    line2: 'Banshankari Layout, Bhattrahalli,',
-    line3: 'K.R. Puram, Bengaluru - 560 049.',
-    full: 'No. 16, K.No. 278/2, 4th Cross, Banshankari Layout, Bhattrahalli, K.R. Puram, Bengaluru - 560 049.',
+    line1: '123 Example Street,',
+    line2: 'Example Area,',
+    line3: 'Your City - 000 000.',
+    full: '123 Example Street, Example Area, Your City - 000 000.',
   },
 };
 
@@ -21,10 +22,10 @@ export const SERVICES = [
     shortTitle: 'Fire Alarm Systems',
     category: 'Fire Safety',
     icon: 'BellRing',
-    image: '/images/Services/Installation of Fire Alarm System/Installation of Fire Alarm System 1.png',
+    image: '/images/services/fire-alarm-1.jpg',
     images: [
-      '/images/Services/Installation of Fire Alarm System/Installation of Fire Alarm System 1.png',
-      '/images/Services/Installation of Fire Alarm System/Installation of Fire Alarm System 2.png',
+      '/images/services/fire-alarm-1.jpg',
+      '/images/services/fire-alarm-2.jpg',
     ],
     summary:
       'Early-detection conventional and addressable fire alarm systems engineered to alert occupants and trigger rapid emergency response.',
@@ -45,10 +46,10 @@ export const SERVICES = [
     shortTitle: 'Sprinkler & Hydrant Systems',
     category: 'Fire Safety',
     icon: 'Droplets',
-    image: '/images/Services/Installation of Sprinkler & Hydrant Systems/Installation of Sprinkler & Hydrant Systems 1.webp',
+    image: '/images/services/sprinkler-hydrant-1.jpg',
     images: [
-      '/images/Services/Installation of Sprinkler & Hydrant Systems/Installation of Sprinkler & Hydrant Systems 1.webp',
-      '/images/Services/Installation of Sprinkler & Hydrant Systems/Installation of Sprinkler & Hydrant Systems 2.webp',
+      '/images/services/sprinkler-hydrant-1.jpg',
+      '/images/services/sprinkler-hydrant-2.jpg',
     ],
     summary:
       'High-pressure wet riser, yard hydrant, and automatic sprinkler networks designed for commercial, industrial, and residential complexes.',
@@ -69,10 +70,10 @@ export const SERVICES = [
     shortTitle: 'Fire Extinguishers',
     category: 'Fire Safety',
     icon: 'Flame',
-    image: '/images/Services/Supply of Fire Extinguisher/Supply of Fire Extinguisher 1.webp',
+    image: '/images/services/fire-extinguisher-1.jpg',
     images: [
-      '/images/Services/Supply of Fire Extinguisher/Supply of Fire Extinguisher 1.webp',
-      '/images/Services/Supply of Fire Extinguisher/Supply of Fire Extinguisher 2.webp',
+      '/images/services/fire-extinguisher-1.jpg',
+      '/images/services/fire-extinguisher-2.jpg',
     ],
     summary:
       'ISI-marked portable and wheeled fire extinguishers supplied, mounted, and refilled for Class A, B, C, and electrical fire hazards.',
@@ -93,10 +94,10 @@ export const SERVICES = [
     shortTitle: 'CCTV Surveillance',
     category: 'Security',
     icon: 'Camera',
-    image: '/images/Services/Installation of CCTV/Installation of CCTV 1.webp',
+    image: '/images/services/cctv-1.jpg',
     images: [
-      '/images/Services/Installation of CCTV/Installation of CCTV 1.webp',
-      '/images/Services/Installation of CCTV/Installation of CCTV 2.webp',
+      '/images/services/cctv-1.jpg',
+      '/images/services/cctv-2.jpg',
     ],
     summary:
       'High-definition IP and analog surveillance systems with night vision, motion alerts, and remote mobile viewing for 24/7 protection.',
@@ -117,10 +118,10 @@ export const SERVICES = [
     shortTitle: 'Annual Maintenance (AMC)',
     category: 'Maintenance',
     icon: 'Wrench',
-    image: '/images/Services/Annual Maintenance for all above/Annual Maintenance for all above 1.webp',
+    image: '/images/services/amc-1.jpg',
     images: [
-      '/images/Services/Annual Maintenance for all above/Annual Maintenance for all above 1.webp',
-      '/images/Services/Annual Maintenance for all above/Annual Maintenance for all above 2.webp',
+      '/images/services/amc-1.jpg',
+      '/images/services/amc-2.jpg',
     ],
     summary:
       'Comprehensive preventive maintenance contracts ensuring your fire safety, CCTV, and biometric systems remain 100% operational year-round.',
@@ -141,10 +142,10 @@ export const SERVICES = [
     shortTitle: 'Biometric Access Control',
     category: 'Security',
     icon: 'Fingerprint',
-    image: '/images/Services/Biometric Installation/Biometric Installation 1.webp',
+    image: '/images/services/biometric-1.jpg',
     images: [
-      '/images/Services/Biometric Installation/Biometric Installation 1.webp',
-      '/images/Services/Biometric Installation/Biometric Installation 2.webp',
+      '/images/services/biometric-1.jpg',
+      '/images/services/biometric-2.jpg',
     ],
     summary:
       'Smart fingerprint, facial recognition, and RFID access control systems for secure entry management and automated attendance tracking.',

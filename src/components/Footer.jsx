@@ -21,7 +21,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-sm leading-relaxed text-slate-600">
-              Trusted fire protection, CCTV surveillance, biometric access control, and annual maintenance specialists serving Bengaluru.
+              Trusted fire protection, CCTV surveillance, biometric access control, and annual maintenance specialists serving {BUSINESS_INFO.city}.
             </p>
           </div>
 
@@ -120,7 +120,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
           <p>© {new Date().getFullYear()} {BUSINESS_INFO.name}. All rights reserved.</p>
-          <p>K.R. Puram, Bengaluru - 560 049</p>
+          <p>{BUSINESS_INFO.address.line3}</p>
         </div>
       </div>
     </footer>

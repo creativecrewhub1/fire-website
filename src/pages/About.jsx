@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   ShieldCheck,
   Target,
@@ -15,7 +15,7 @@ const PROCESS_STEPS = [
   {
     step: '01',
     title: 'Site Inspection & Risk Audit',
-    desc: 'We visit your premises in Bengaluru to evaluate fire hazards, blind spots, and access control requirements.',
+    desc: `We visit your premises in ${BUSINESS_INFO.city} to evaluate fire hazards, blind spots, and access control requirements.`,
   },
   {
     step: '02',
@@ -39,7 +39,7 @@ export default function About() {
     <PageTransition>
       <section className="bg-grid-pattern border-b border-slate-200 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
@@ -53,9 +53,9 @@ export default function About() {
             </h1>
             <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
               Led by <strong className="text-slate-900">{BUSINESS_INFO.owner}</strong>,{' '}
-              <strong className="text-slate-900">{BUSINESS_INFO.name}</strong> is a Bengaluru-based fire protection and security systems provider committed to safeguarding commercial buildings, factories, apartments, schools, and offices.
+              <strong className="text-slate-900">{BUSINESS_INFO.name}</strong> is a {BUSINESS_INFO.city}-based fire protection and security systems provider committed to safeguarding commercial buildings, factories, apartments, schools, and offices.
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -77,12 +77,12 @@ export default function About() {
               {
                 icon: Users,
                 title: 'Client-First Support',
-                desc: 'Direct communication with our leadership and technicians ensures fast response times across K.R. Puram and all of Bengaluru.',
+                desc: `Direct communication with our leadership and technicians ensures fast response times across ${BUSINESS_INFO.city}.`,
               },
             ].map((item, idx) => {
               const Icon = item.icon;
               return (
-                <motion.div
+                <m.div
                   key={item.title}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -95,7 +95,7 @@ export default function About() {
                   </div>
                   <h2 className="font-display text-xl font-bold text-slate-900">{item.title}</h2>
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{item.desc}</p>
-                </motion.div>
+                </m.div>
               );
             })}
           </div>
@@ -116,7 +116,7 @@ export default function About() {
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS_STEPS.map((item, idx) => (
-              <motion.div
+              <m.div
                 key={item.step}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -129,7 +129,7 @@ export default function About() {
                 </span>
                 <h3 className="font-display mt-3 text-lg font-bold text-slate-900">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -145,12 +145,12 @@ export default function About() {
                 Headquarters
               </div>
               <h3 className="font-display text-2xl font-bold text-slate-900">
-                {BUSINESS_INFO.name} — K.R. Puram, Bengaluru
+                {BUSINESS_INFO.name} — {BUSINESS_INFO.city}
               </h3>
               <p className="text-sm text-slate-700">{BUSINESS_INFO.address.full}</p>
               <div className="flex items-center gap-2 pt-1 text-xs text-slate-600">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                <span>Serving all residential, commercial &amp; industrial zones in Bengaluru</span>
+                <span>Serving all residential, commercial &amp; industrial zones in {BUSINESS_INFO.city}</span>
               </div>
             </div>
             <Link
