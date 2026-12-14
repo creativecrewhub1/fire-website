@@ -22,10 +22,10 @@ export const SERVICES = [
     shortTitle: 'Fire Alarm Systems',
     category: 'Fire Safety',
     icon: 'BellRing',
-    image: '/images/services/fire-alarm-1.jpg',
+    image: '/images/services/fire-alarm-1.png',
     images: [
-      '/images/services/fire-alarm-1.jpg',
-      '/images/services/fire-alarm-2.jpg',
+      '/images/services/fire-alarm-1.png',
+      '/images/services/fire-alarm-2.png',
     ],
     summary:
       'Early-detection conventional and addressable fire alarm systems engineered to alert occupants and trigger rapid emergency response.',
@@ -46,10 +46,10 @@ export const SERVICES = [
     shortTitle: 'Sprinkler & Hydrant Systems',
     category: 'Fire Safety',
     icon: 'Droplets',
-    image: '/images/services/sprinkler-hydrant-1.jpg',
+    image: '/images/services/sprinkler-hydrant-1.webp',
     images: [
-      '/images/services/sprinkler-hydrant-1.jpg',
-      '/images/services/sprinkler-hydrant-2.jpg',
+      '/images/services/sprinkler-hydrant-1.webp',
+      '/images/services/sprinkler-hydrant-2.webp',
     ],
     summary:
       'High-pressure wet riser, yard hydrant, and automatic sprinkler networks designed for commercial, industrial, and residential complexes.',
@@ -70,10 +70,10 @@ export const SERVICES = [
     shortTitle: 'Fire Extinguishers',
     category: 'Fire Safety',
     icon: 'Flame',
-    image: '/images/services/fire-extinguisher-1.jpg',
+    image: '/images/services/fire-extinguisher-1.webp',
     images: [
-      '/images/services/fire-extinguisher-1.jpg',
-      '/images/services/fire-extinguisher-2.jpg',
+      '/images/services/fire-extinguisher-1.webp',
+      '/images/services/fire-extinguisher-2.webp',
     ],
     summary:
       'ISI-marked portable and wheeled fire extinguishers supplied, mounted, and refilled for Class A, B, C, and electrical fire hazards.',
@@ -94,10 +94,10 @@ export const SERVICES = [
     shortTitle: 'CCTV Surveillance',
     category: 'Security',
     icon: 'Camera',
-    image: '/images/services/cctv-1.jpg',
+    image: '/images/services/cctv-1.webp',
     images: [
-      '/images/services/cctv-1.jpg',
-      '/images/services/cctv-2.jpg',
+      '/images/services/cctv-1.webp',
+      '/images/services/cctv-2.webp',
     ],
     summary:
       'High-definition IP and analog surveillance systems with night vision, motion alerts, and remote mobile viewing for 24/7 protection.',
@@ -118,10 +118,10 @@ export const SERVICES = [
     shortTitle: 'Annual Maintenance (AMC)',
     category: 'Maintenance',
     icon: 'Wrench',
-    image: '/images/services/amc-1.jpg',
+    image: '/images/services/amc-1.webp',
     images: [
-      '/images/services/amc-1.jpg',
-      '/images/services/amc-2.jpg',
+      '/images/services/amc-1.webp',
+      '/images/services/amc-2.webp',
     ],
     summary:
       'Comprehensive preventive maintenance contracts ensuring your fire safety, CCTV, and biometric systems remain 100% operational year-round.',
@@ -142,10 +142,10 @@ export const SERVICES = [
     shortTitle: 'Biometric Access Control',
     category: 'Security',
     icon: 'Fingerprint',
-    image: '/images/services/biometric-1.jpg',
+    image: '/images/services/biometric-1.webp',
     images: [
-      '/images/services/biometric-1.jpg',
-      '/images/services/biometric-2.jpg',
+      '/images/services/biometric-1.webp',
+      '/images/services/biometric-2.webp',
     ],
     summary:
       'Smart fingerprint, facial recognition, and RFID access control systems for secure entry management and automated attendance tracking.',
